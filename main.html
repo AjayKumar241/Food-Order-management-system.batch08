@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Food Order Management System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>🍴 Food Order Management System</h1>
+</header>
+
+<section class="menu">
+  <h2>Menu</h2>
+
+  <p>🍔 Burger - ₹120 <button onclick="add('Burger',120)">Add</button></p>
+  <p>🍕 Pizza - ₹250 <button onclick="add('Pizza',250)">Add</button></p>
+  <p>🍝 Pasta - ₹180 <button onclick="add('Pasta',180)">Add</button></p>
+  <p>🥤 Cold Drink - ₹60 <button onclick="add('Cold Drink',60)">Add</button></p>
+  <p>🍟 French Fries - ₹90 <button onclick="add('French Fries',90)">Add</button></p>
+  <p>🌭 Hot Dog - ₹110 <button onclick="add('Hot Dog',110)">Add</button></p>
+  <p>🍗 Fried Chicken - ₹200 <button onclick="add('Fried Chicken',200)">Add</button></p>
+  <p>🥪 Sandwich - ₹100 <button onclick="add('Sandwich',100)">Add</button></p>
+  <p>🍜 Noodles - ₹150 <button onclick="add('Noodles',150)">Add</button></p>
+  <p>🍰 Cake - ₹130 <button onclick="add('Cake',130)">Add</button></p>
+  <p>🌮 Taco - ₹140 <button onclick="add('Taco',140)">Add</button></p>
+  <p>🍩 Donut - ₹80 <button onclick="add('Donut',80)">Add</button></p>
+  <p>🍨 Ice Cream - ₹70 <button onclick="add('Ice Cream',70)">Add</button></p>
+  <p>🥗 Salad - ₹110 <button onclick="add('Salad',110)">Add</button></p>
+  <p>🍛 Biryani - ₹220 <button onclick="add('Biryani',220)">Add</button></p>
+
+</section>
+
+<section class="cart">
+  <h2>ordered items</h2>
+  <ul id="cart"></ul>
+  <button onclick="bill()">Calculate Bill</button>
+  <h3>Total Bill: ₹<span id="total">0</span></h3>
+</section>
+
+<script>
+let cart = [];
+
+function add(item, price){
+  cart.push({item, price});
+  show();
+
+  // 🔗 Send to backend
+  fetch("http://localhost:5000/add", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ item, price })
+  })
+  .then(res => res.text())
+  .then(data => console.log(data))
+  .catch(err => console.log(err));
+}
+
+function show(){
+  let cartEl = document.getElementById("cart");
+  cartEl.innerHTML = "";
+
+  cart.forEach((p, i) => {
+    cartEl.innerHTML += `
+      <li>
+        ${p.item} - ₹${p.price}
+        <button onclick="removeItem(${i})">Remove</button>
+      </li>`;
+  }); 
+}
+
+function bill(){
+  let total = cart.reduce((sum, p) => sum + p.price, 0);
+  document.getElementById("total").innerText = total;
+}
+
+function removeItem(i){
+  cart.splice(i, 1);
+  show();  
+}
+</script>
+
+</body>
+</html>

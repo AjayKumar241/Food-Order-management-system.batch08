@@ -1,0 +1,74 @@
+body {
+    font-family: Arial;
+    background-color: white;
+}
+
+
+body {
+    font-family: Arial;
+    background-size: cover;      /* makes image cover full screen */
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachmeVacharunt: fixed; /* optional: makes it stay while scrolling */
+}
+
+
+
+
+header {
+    background-color: mediumspringgreen;
+    color:red;
+    padding: 15px;
+    text-align: center;
+}
+
+.menu, .cart {
+    width: 40%;
+    margin: 20px;
+    padding: 15px;
+}
+
+
+.menu {
+    float: left;
+    background-color: #fff3cd;   
+    height: 450px;               
+    overflow-y: scroll;          
+    border-radius: 10px;
+}
+
+
+.cart {
+    float: right;
+    background-color: #d4edda;  
+    border-radius: 10px;
+}
+
+.menu p {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+button {
+    background-color: green;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background-color: red;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    margin: 5px;
+}
